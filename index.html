@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมุดจดงาน (HomeWork Hub)</title>
+    <!-- ลิงก์ไปยัง CSS สำหรับตกแต่ง -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ส่วนหัวของหน้าเว็บ -->
+    <header>
+        <div class="logo">
+            <svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <h1>HomeWork Hub</h1>
+        </div>
+        <p>วิทยาการคำนวณ</p>
+        <button id="theme-toggle" class="btn">โหมดมืด</button>
+    </header>
+
+    <!-- ส่วน Dashboard -->
+    <section class="dashboard">
+        <div class="stat-card">
+            <h3>งานทั้งหมด</h3>
+            <p id="total-tasks">0</p>
+        </div>
+        <div class="stat-card">
+            <h3>ยังไม่เสร็จ</h3>
+            <p id="pending-tasks">0</p>
+        </div>
+        <div class="stat-card">
+            <h3>เสร็จแล้ว</h3>
+            <p id="completed-tasks">0</p>
+        </div>
+        <div class="stat-card urgent">
+            <h3>งานเร่งด่วน</h3>
+            <p id="urgent-tasks">0</p>
+        </div>
+    </section>
+
+    <!-- ส่วนจัดการรายการงาน -->
+    <main>
+        <div class="control-panel">
+            <h2>รายการที่ต้องทำวันนี้</h2>
+            <div class="controls">
+                <!-- ส่วนกรองสถานะ -->
+                <div class="filter-group">
+                    <label for="status-filter">สถานะงาน:</label>
+                    <select id="status-filter">
+                        <option value="all">ทั้งหมด</option>
+                        <option value="pending">ยังไม่ทำ</option>
+                        <option value="doing">กำลังทำ</option>
+                        <option value="completed">เสร็จแล้ว</option>
+                    </select>
+                </div>
+                <!-- ส่วนเรียงลำดับ -->
+                <div class="filter-group">
+                    <label for="sort-select">เรียงตาม:</label>
+                    <select id="sort-select">
+                        <option value="due-latest">กำหนดส่งล่าสุด ⏳</option>
+                        <option value="due-earliest">กำหนดส่งเร็วที่สุด 🔜</option>
+                        <option value="priority-high">ความสำคัญสูงสุด 🔥</option>
+                        <option value="priority-low">ความสำคัญต่ำสุด 🌱</option>
+                    </select>
+                </div>
+                <!-- ส่วนค้นหา -->
+                <div class="search-group">
+                    <input type="text" id="search-input" placeholder="ค้นหางาน...">
+                    <button id="add-task-btn" class="btn primary">เพิ่มงานใหม่</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- รายการงานที่จะแสดงผล -->
+        <ul id="task-list" class="task-list">
+            <!-- ข้อมูลงานจะถูกแทรกที่นี่โดย JavaScript -->
+        </ul>
+
+        <!-- ปุ่มลบงานที่เสร็จแล้วทั้งหมด -->
+        <button id="clear-completed-btn" class="btn danger" style="display: none;">ลบงานที่เสร็จแล้วทั้งหมด</button>
+    </main>
+
+    <!-- Modal สำหรับเพิ่ม/แก้ไขงาน -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">เพิ่มงานใหม่</h2>
+            <form id="task-form">
+                <input type="hidden" id="task-id"> <!-- เก็บ ID งานเมื่อแก้ไข -->
+                <div class="form-group">
+                    <label for="task-name">ชื่องาน:</label>
+                    <input type="text" id="task-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-subject">รายวิชา:</label>
+                    <input type="text" id="task-subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-due-date">วันที่ครบกำหนดส่ง:</label>
+                    <input type="date" id="task-due-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">ระดับความสำคัญ:</label>
+                    <select id="task-priority">
+                        <option value="low">ต่ำ 🌱</option>
+                        <option value="medium" selected>กลาง 💡</option>
+                        <option value="high">สูง 🔥</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-status">สถานะงาน:</label>
+                    <select id="task-status">
+                        <option value="pending">ยังไม่ทำ</option>
+                        <option value="doing">กำลังทำ</option>
+                        <option value="completed">เสร็จแล้ว</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary full-width" id="submit-task-btn">เพิ่มงาน</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ลิงก์ไปยัง JavaScript สำหรับควบคุมการทำงาน -->
+    <script src="script.js"></script>
+</body>
+</html>
